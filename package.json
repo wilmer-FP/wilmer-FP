@@ -1,0 +1,15 @@
+{
+  "name": "wilmer-fp-profile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sources of the wilmer-FP GitHub profile: blueprint-style drawings rendered to PNG.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/ibm-plex-mono": "0.4.2",
+    "@expo-google-fonts/ibm-plex-sans-condensed": "0.4.1",
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
