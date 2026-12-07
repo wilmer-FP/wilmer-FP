@@ -1,0 +1,161 @@
+[
+  {
+    "id": "dermai",
+    "number": "WFP-101",
+    "title": "DERMAI",
+    "subtitle": "SKIN-LESION IMAGE ANALYSIS · EDUCATIONAL PROTOTYPE",
+    "revision": "0.2.0",
+    "date": "2026-12",
+    "link": "github.com/wilmer-FP/dermai",
+    "components": [
+      {
+        "id": "browser",
+        "x": 90,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "BROWSER",
+        "lines": [
+          "React 19 · TypeScript",
+          "ONNX Runtime Web",
+          "OpenCV.js · IndexedDB"
+        ]
+      },
+      {
+        "id": "api",
+        "x": 520,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "API",
+        "lines": [
+          "FastAPI · SQLAlchemy 2",
+          "Alembic migrations",
+          "rate limit · demo mode"
+        ]
+      },
+      {
+        "id": "db",
+        "x": 950,
+        "y": 150,
+        "w": 230,
+        "h": 140,
+        "title": "POSTGRESQL 16",
+        "lines": [
+          "images",
+          "analyses",
+          "model_versions"
+        ]
+      },
+      {
+        "id": "ai",
+        "x": 520,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "AI MODULE",
+        "lines": [
+          "U-Net · ResNet-18",
+          "OpenCV heuristic",
+          "ONNX export"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "points": [
+          [
+            390,
+            220
+          ],
+          [
+            520,
+            220
+          ]
+        ],
+        "label": "HTTP/JSON",
+        "labelAt": [
+          455,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            820,
+            220
+          ],
+          [
+            950,
+            220
+          ]
+        ],
+        "label": "SQL",
+        "labelAt": [
+          885,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            670,
+            290
+          ],
+          [
+            670,
+            400
+          ]
+        ],
+        "label": "IN-PROCESS",
+        "labelAt": [
+          682,
+          350
+        ],
+        "labelAnchor": "start"
+      },
+      {
+        "points": [
+          [
+            520,
+            470
+          ],
+          [
+            240,
+            470
+          ],
+          [
+            240,
+            290
+          ]
+        ],
+        "label": "ONNX · BROWSER MODE",
+        "labelAt": [
+          380,
+          458
+        ]
+      }
+    ],
+    "notes": [
+      [
+        "NOT A DIAGNOSTIC TOOL."
+      ],
+      [
+        "RUNS IN THE BROWSER OR",
+        "BEHIND THE API."
+      ],
+      [
+        "CI: 149 PYTHON + 100 FRONTEND",
+        "TESTS, POSTGRESQL, CODEQL."
+      ],
+      [
+        "MODEL TRAINED ON 13 IMAGES:",
+        "PROOF OF CONCEPT."
+      ],
+      [
+        "BROWSER AND PYTHON AGREE ON",
+        "≥ 99 % OF PIXEL LABELS."
+      ]
+    ]
+  }
+]

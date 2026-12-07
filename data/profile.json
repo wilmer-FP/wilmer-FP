@@ -1,0 +1,34 @@
+{
+  "name": "WILMER FLÓREZ",
+  "role": "BACKEND ENGINEER IN TRAINING",
+  "about": "Systems Engineering student · Pamplona, Colombia",
+  "focus": [
+    [
+      "01",
+      "BACKEND",
+      "APIs, data models and PostgreSQL"
+    ],
+    [
+      "02",
+      "DISTRIBUTED SYSTEMS",
+      "queues, sync, failure handling"
+    ],
+    [
+      "03",
+      "APPLIED ML",
+      "models that ship as tested software"
+    ]
+  ],
+  "drawing": {
+    "built": "BUILT · DWG WFP-101",
+    "planned": "PLANNED · HIDDEN LINES"
+  },
+  "titleBlock": {
+    "title": "ENGINEERING PROFILE",
+    "drawnBy": "W. FLÓREZ",
+    "number": "WFP-000",
+    "scale": "1:1",
+    "sheet": "01 / 01",
+    "revision": "B · 2026-12"
+  }
+}
