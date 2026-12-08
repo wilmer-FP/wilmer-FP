@@ -157,5 +157,201 @@
         "≥ 99 % OF PIXEL LABELS."
       ]
     ]
+  },
+  {
+    "id": "pgconveyor",
+    "number": "WFP-102",
+    "title": "PGCONVEYOR",
+    "subtitle": "JOB QUEUE ON POSTGRESQL · GO",
+    "revision": "DEV",
+    "date": "2026-12",
+    "link": "github.com/wilmer-FP/pgconveyor",
+    "components": [
+      {
+        "id": "producer",
+        "x": 90,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "PRODUCER",
+        "lines": [
+          "Client.EnqueueTx",
+          "in the app's own tx",
+          "Go · pgx v5"
+        ]
+      },
+      {
+        "id": "db",
+        "x": 520,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "POSTGRESQL 16 · 17",
+        "lines": [
+          "conveyor.jobs",
+          "6 protocol functions",
+          "LISTEN / NOTIFY"
+        ]
+      },
+      {
+        "id": "worker",
+        "x": 950,
+        "y": 150,
+        "w": 230,
+        "h": 140,
+        "title": "WORKER",
+        "lines": [
+          "claim · SKIP LOCKED",
+          "heartbeat · fencing",
+          "retry with backoff"
+        ]
+      },
+      {
+        "id": "python",
+        "x": 90,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "PYTHON CLIENT",
+        "lines": [
+          "DermAI analyses",
+          "same SQL contract",
+          "milestone M5"
+        ],
+        "planned": true
+      },
+      {
+        "id": "vectors",
+        "x": 520,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "CONTRACT VECTORS",
+        "lines": [
+          "JSON call sequences",
+          "run by every client",
+          "in CI on PG 16 · 17"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "points": [
+          [
+            390,
+            220
+          ],
+          [
+            520,
+            220
+          ]
+        ],
+        "label": "ENQUEUE",
+        "labelAt": [
+          455,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            950,
+            200
+          ],
+          [
+            820,
+            200
+          ]
+        ],
+        "label": "SQL",
+        "labelAt": [
+          885,
+          188
+        ]
+      },
+      {
+        "points": [
+          [
+            820,
+            250
+          ],
+          [
+            950,
+            250
+          ]
+        ],
+        "label": "NOTIFY",
+        "labelAt": [
+          885,
+          238
+        ]
+      },
+      {
+        "points": [
+          [
+            390,
+            470
+          ],
+          [
+            460,
+            470
+          ],
+          [
+            460,
+            260
+          ],
+          [
+            520,
+            260
+          ]
+        ],
+        "label": "SAME CALLS",
+        "labelAt": [
+          472,
+          380
+        ],
+        "labelAnchor": "start",
+        "planned": true
+      },
+      {
+        "points": [
+          [
+            670,
+            400
+          ],
+          [
+            670,
+            290
+          ]
+        ],
+        "label": "VERIFIES",
+        "labelAt": [
+          682,
+          350
+        ],
+        "labelAnchor": "start"
+      }
+    ],
+    "notes": [
+      [
+        "AT-LEAST-ONCE DELIVERY; THE",
+        "ATTEMPT NUMBER IS THE",
+        "FENCING TOKEN."
+      ],
+      [
+        "G2, G3, G5, G6 VERIFIED IN",
+        "CI ON POSTGRESQL 16 AND 17."
+      ],
+      [
+        "WORKERS NEVER WAIT ON EACH",
+        "OTHER: FOR UPDATE SKIP LOCKED."
+      ],
+      [
+        "NO BENCHMARKS YET."
+      ],
+      [
+        "DASHED: PLANNED."
+      ]
+    ]
   }
 ]

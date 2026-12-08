@@ -44,8 +44,8 @@ function header(p, t) {
     box(880, 110, 170, 76, 'CLIENT', ['React · TS'], t),
     box(1110, 110, 170, 76, 'API', ['FastAPI'], t),
     box(1340, 110, 170, 76, 'POSTGRESQL', ['16'], t),
-    box(1110, 290, 170, 76, 'JOB QUEUE', ['Go · PostgreSQL'], t, { planned: true }),
-    box(1340, 290, 170, 76, 'WORKER', ['Go'], t, { planned: true }),
+    box(1110, 290, 170, 76, 'JOB QUEUE', ['pgconveyor · Go'], t),
+    box(1340, 290, 170, 76, 'WORKER', ['Python'], t, { planned: true }),
     arrow([[1050, 148], [1110, 148]], t),
     arrow([[1280, 148], [1340, 148]], t),
     arrow([[1195, 186], [1195, 290]], t, { planned: true }),
@@ -79,8 +79,10 @@ function project(d, t) {
   const W = 1600, H = 720;
   const frame = border(W, H, t, { cols: 8, rows: 4 });
   const { x0: ix0, x1: ix1, y1: iy1 } = frame.inner;
-  const comps = d.components.map((c) => box(c.x, c.y, c.w, c.h, c.title, c.lines, t)).join('');
-  const edges = d.edges.map((e) => arrow(e.points, t, { label: e.label, labelAt: e.labelAt, labelAnchor: e.labelAnchor })).join('');
+  const comps = d.components.map((c) => box(c.x, c.y, c.w, c.h, c.title, c.lines, t, { planned: c.planned })).join('');
+  const edges = d.edges
+    .map((e) => arrow(e.points, t, { label: e.label, labelAt: e.labelAt, labelAnchor: e.labelAnchor, planned: e.planned }))
+    .join('');
   let ny = 152;
   const notes = d.notes.map((lines, i) => {
     const s = lines.map((l, j) => text(1268, ny + j * 24, l, { t, size: 15, family: FONT.mono })).join('');
