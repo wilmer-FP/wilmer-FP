@@ -21,7 +21,7 @@
   ],
   "drawing": {
     "built": "BUILT · DWG WFP-101",
-    "planned": "PLANNED · HIDDEN LINES"
+    "planned": "DWG WFP-102 · LINKS PLANNED"
   },
   "titleBlock": {
     "title": "ENGINEERING PROFILE",
@@ -29,6 +29,6 @@
     "number": "WFP-000",
     "scale": "1:1",
     "sheet": "01 / 01",
-    "revision": "B · 2026-12"
+    "revision": "C · 2026-12"
   }
 }
