@@ -26,6 +26,6 @@ Rule: if there is no public evidence, it is not published. Last review: 2026-12-
 | pgconveyor G2, G3, G5, G6 verified in CI on PostgreSQL 16 and 17 | pgconveyor CI on `main`: `TestEnqueueInRolledBackTransactionLeavesNoJobAndNoNotification`, `TestStaleAttemptIsFencedOff`, `TestFailDiscardsAfterMaxAttemptsKeepingEveryError`, `TestEnqueueConcurrentSameKeyCreatesOneJob` and the contract vectors |
 | pgconveyor: no benchmarks yet | Stated as a limitation; no throughput figure is published until the M4 benchmarks exist |
 
-| Chronicle: repositories, contributions, streak, stars, languages | GitHub GraphQL API, read by `.github/workflows/chronicle.yml` each day; the sheet shows the date of the data |
+| Chronicle and wyrm's hunt: repositories, contributions, streak, stars, languages, contribution calendar | GitHub GraphQL API, read by `.github/workflows/chronicle.yml` each day; the sheet shows the date of the data |
 
 Update this table whenever a number in a drawing changes.

@@ -15,6 +15,8 @@ Every image in the profile is a sheet from an engineer's codex: a technical draw
 | Title block | Title, sheet number, source, revision (the project's release) and date |
 | Notes column | Facts a reviewer should know: limits, test counts, data size. Never adjectives |
 | Chronicle | Numbers from the GitHub API, rendered by CI. Never typed by hand |
+| Wyrm's hunt | The real contribution calendar; the wyrm only consumes days that have contributions |
+| Scribe | Lines from `data/profile.json`, typed and erased by a quill; only facts that appear elsewhere in the profile |
 
 Zones are numbered with roman numerals across and letters down, as on a drawing sheet.
 
@@ -46,7 +48,7 @@ A flat-topped shield with a blueprint field and the interlaced **W·F** monogram
 
 ## Motion
 
-Animation is CSS inside each SVG: towers and notes rise in on load, outlines draw themselves, couriers travel the built roads, a highlight sweeps across gilded text, the rune ring turns, frost falls (dark) or gilded dust rises (light). Every animation stops under `prefers-reduced-motion: reduce`, and the sheet stays complete without it.
+Animation is CSS inside each SVG: towers and notes rise in on load, outlines draw themselves, couriers with a halo travel the built roads, a highlight sweeps across gilded text, the rune ring turns while its runes kindle one after another, frost falls (dark) or gilded dust rises (light), the scribe's quill types its lines, and the wyrm (frost or fire) hunts across the contribution calendar. Every animation stops under `prefers-reduced-motion: reduce`, and the sheet stays complete without it.
 
 ## Rules
 
