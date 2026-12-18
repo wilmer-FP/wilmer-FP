@@ -1,0 +1,10 @@
+[
+  { "title": "BACKEND", "items": "Python · FastAPI · SQLAlchemy · Alembic", "usedIn": "DermAI backend" },
+  { "title": "DATA", "items": "PostgreSQL 16 · 17 · PL/pgSQL", "usedIn": "DermAI storage; pgconveyor protocol; integration tests in CI" },
+  { "title": "INTERFACE", "items": "TypeScript · React", "usedIn": "DermAI frontend" },
+  { "title": "MACHINE LEARNING", "items": "PyTorch · OpenCV · ONNX Runtime", "usedIn": "DermAI model and heuristic" },
+  { "title": "QUALITY", "items": "pytest · Vitest · mypy · ruff", "usedIn": "DermAI quality checks" },
+  { "title": "SYSTEMS", "items": "Go · pgx · golangci-lint", "usedIn": "pgconveyor client, worker and CI" },
+  { "title": "OPERATIONS", "items": "Docker · GitHub Actions · CodeQL", "usedIn": "DermAI and pgconveyor CI; DermAI deployment" },
+  { "title": "COURSEWORK", "items": "C (OpenMP) · Java · Node.js", "usedIn": "University coursework, not public" }
+]

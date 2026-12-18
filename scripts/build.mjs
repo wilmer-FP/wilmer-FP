@@ -1,118 +1,225 @@
-// Renders every profile drawing in both themes: assets/<name>-light.png and assets/<name>-dark.png,
-// plus the editable SVG sources in assets/src/. Run: npm run build
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+// Renders the profile sheets in both themes as animated SVG (assets/<name>-light.svg and
+// assets/<name>-dark.svg) and the avatar as PNG. Run: npm run build
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import { THEMES, FONT, arrow, border, box, dimension, grid, mark, svgDoc, text, titleBlock } from './lib/sheet.mjs';
+import {
+  THEMES, crest, defs, dimension, frame, gildedText, graduations, particles, roman, road,
+  rule, runeLine, runeRing, seal, staticDoc, svgDoc, titleBlock, tower,
+} from './lib/codex.mjs';
+import { measure, type } from './lib/type.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const require = createRequire(import.meta.url);
-const font = (pkg, file) => join(dirname(require.resolve(`@expo-google-fonts/${pkg}/package.json`)), file);
-const fontFiles = [
-  font('ibm-plex-sans-condensed', '400Regular/IBMPlexSansCondensed_400Regular.ttf'),
-  font('ibm-plex-sans-condensed', '500Medium/IBMPlexSansCondensed_500Medium.ttf'),
-  font('ibm-plex-sans-condensed', '600SemiBold/IBMPlexSansCondensed_600SemiBold.ttf'),
-  font('ibm-plex-mono', '400Regular/IBMPlexMono_400Regular.ttf'),
-  font('ibm-plex-mono', '500Medium/IBMPlexMono_500Medium.ttf'),
-];
-
 const readJson = (name) => JSON.parse(readFileSync(join(root, 'data', name), 'utf8'));
 
-function write(name, svg) {
-  mkdirSync(join(root, 'assets', 'src'), { recursive: true });
-  writeFileSync(join(root, 'assets', 'src', `${name}.svg`), svg);
-  const png = new Resvg(svg, { font: { fontFiles, loadSystemFonts: false, defaultFontFamily: FONT.sans } }).render().asPng();
-  writeFileSync(join(root, 'assets', `${name}.png`), png);
-  console.log(`  assets/${name}.png  ${(png.length / 1024).toFixed(0)} KB`);
+function write(name, content) {
+  const path = join(root, 'assets', name);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+  console.log(`  assets/${name}  ${(Buffer.byteLength(content) / 1024).toFixed(0)} KB`);
 }
 
-// ── Header sheet: identity on the left, the system being built on the right ──
+// Greedy word wrap by measured width.
+function wrap(content, width, opts, sep = ' ') {
+  const lines = [];
+  let line = '';
+  for (const word of content.split(sep)) {
+    const next = line ? `${line}${sep}${word}` : word;
+    if (line && measure(next, opts) > width) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// Largest size (down to `min`) at which `content` fits in `width`.
+function fit(content, width, { max, min, ...opts }) {
+  let size = max;
+  while (size > min && measure(content, { ...opts, size }) > width) size -= 1;
+  return size;
+}
+
+// ── Header: crest, identity and the plan of the works ──────────────────────
 function header(p, t) {
-  const W = 1600, H = 640;
-  const frame = border(W, H, t);
-  const { x1: ix1, y1: iy1 } = frame.inner;
-  const focus = p.focus.map(([n, name, detail], i) => {
-    const y = 356 + i * 40;
-    return `${text(96, y, n, { t, size: 16, family: FONT.mono, color: t.accent })}
-      ${text(136, y, name, { t, size: 19, weight: 600, spacing: 1.5 })}
-      ${text(384, y, detail, { t, size: 17, family: FONT.mono, color: t.muted })}`;
+  const W = 1600, H = 660;
+  const f = frame(W, H, t);
+  const { x1: ix1, y1: iy1 } = f.inner;
+  const X = 476;
+
+  const questSize = fit(p.quest.value, 440, { font: 'display', max: 19, min: 13, spacing: 0.5 });
+  const titleSize = fit(p.name, 500, { font: 'displayHeavy', max: 62, min: 40, spacing: 2 });
+  const oaths = p.focus.map(([, name, detail], i) => {
+    const y = 360 + i * 54;
+    return `<g class="rise" style="--delay:${0.9 + i * 0.25}s">
+      ${type(X, y, roman(i + 1), { font: 'display', size: 20, fill: t.accent })}
+      ${type(X + 46, y, name, { font: 'display', size: 19, fill: t.ink, spacing: 1.5 })}
+      ${type(X + 46, y + 22, detail, { font: 'mono', size: 15, fill: t.muted })}
+    </g>`;
   }).join('');
 
-  const drawing = [
-    box(880, 110, 170, 76, 'CLIENT', ['React · TS'], t),
-    box(1110, 110, 170, 76, 'API', ['FastAPI'], t),
-    box(1340, 110, 170, 76, 'POSTGRESQL', ['16'], t),
-    box(1110, 290, 170, 76, 'JOB QUEUE', ['pgconveyor · Go'], t),
-    box(1340, 290, 170, 76, 'WORKER', ['Python'], t, { planned: true }),
-    arrow([[1050, 148], [1110, 148]], t),
-    arrow([[1280, 148], [1340, 148]], t),
-    arrow([[1195, 186], [1195, 290]], t, { planned: true }),
-    arrow([[1280, 328], [1340, 328]], t, { planned: true }),
-    arrow([[1425, 290], [1425, 186]], t, { planned: true }),
-    dimension(880, 1510, 228, p.drawing.built, t, { from: 196, labelX: 1000 }),
-    dimension(1110, 1510, 404, p.drawing.planned, t, { from: 376 }),
+  const towers = [
+    tower(1000, 152, 140, 74, 'CLIENT', ['React · TS'], t, { delay: 0.4 }),
+    tower(1190, 152, 140, 74, 'API', ['FastAPI'], t, { delay: 0.6, flag: true }),
+    tower(1380, 152, 140, 74, 'POSTGRESQL', ['16'], t, { delay: 0.8, titleSize: 17 }),
+    tower(1190, 324, 140, 74, 'JOB QUEUE', ['pgconveyor · Go'], t, { delay: 1.0, titleSize: 17 }),
+    tower(1380, 324, 140, 74, 'WORKER', ['Python'], t, { planned: true, delay: 1.2 }),
   ].join('');
+  const roads = [
+    road([[1140, 189], [1190, 189]], t, { delay: 1.2, couriers: 1, speed: 40 }),
+    road([[1330, 189], [1380, 189]], t, { delay: 1.4, couriers: 1, speed: 40 }),
+    road([[1260, 226], [1260, 313]], t, { planned: true, delay: 1.4 }),
+    road([[1330, 361], [1380, 361]], t, { planned: true, delay: 1.5 }),
+    road([[1450, 313], [1450, 226]], t, { planned: true, delay: 1.6 }),
+  ].join('');
+  const dims = `<g class="fade" style="--delay:2s">
+    ${dimension(1000, 1520, 272, p.drawing.built, t, { from: 236, labelX: 1130 })}
+    ${dimension(1190, 1520, 438, p.drawing.planned, t, { from: 410 })}
+  </g>`;
 
   const tb = p.titleBlock;
-  const block = titleBlock(1016, iy1 - 144, ix1 - 1016, [
-    { h: 48, cells: [{ label: 'TITLE', value: tb.title, w: 1, size: 20, weight: 600 }] },
-    { h: 48, cells: [{ label: 'DRAWN BY', value: tb.drawnBy, w: 0.5 }, { label: 'DWG NO', value: tb.number, w: 0.5, mono: true, accent: true }] },
-    { h: 48, cells: [{ label: 'SCALE', value: tb.scale, w: 0.25, mono: true }, { label: 'SHEET', value: tb.sheet, w: 0.3, mono: true }, { label: 'REV', value: tb.revision, w: 0.45, mono: true }] },
+  const bx = 1040;
+  const block = titleBlock(bx, iy1 - 138, ix1 - bx, [
+    { cells: [{ label: 'TITLE', value: tb.title, w: 1, size: 19 }] },
+    { cells: [{ label: 'DRAWN BY', value: tb.drawnBy, w: 0.5 }, { label: 'DWG NO', value: tb.number, w: 0.5, mono: true, accent: true }] },
+    { cells: [{ label: 'SCALE', value: tb.scale, w: 0.25, mono: true }, { label: 'SHEET', value: tb.sheet, w: 0.3, mono: true }, { label: 'REV', value: tb.revision, w: 0.45, mono: true }] },
   ], t);
 
-  return svgDoc(W, H, `${grid(W, H, t)}${frame.svg}
-    ${text(96, 112, 'SUBJECT', { t, size: 13, family: FONT.mono, color: t.muted, spacing: 3 })}
-    ${text(92, 196, p.name, { t, size: 84, weight: 600, spacing: 2 })}
-    ${text(96, 244, p.role, { t, size: 24, family: FONT.mono, weight: 500, color: t.accent, spacing: 2 })}
-    ${text(96, 284, p.about, { t, size: 21, color: t.muted })}
-    <line x1="96" y1="314" x2="780" y2="314" stroke="${t.ink}" stroke-width="1.5"/>
-    ${focus}
-    ${drawing}
-    ${mark(940, iy1 - 72, 58, t, { number: '000' })}
-    ${block}`);
+  const cx = 252, cy = 332;
+  const body = `${defs(t, W, H)}
+    ${particles(W, H, t, { count: 42, seed: 21 })}
+    ${f.svg}
+    <circle class="pulse" cx="${cx}" cy="${cy}" r="200" fill="url(#aura)"/>
+    ${runeRing(cx, cy, 182, t, { count: 28, s: 0.95, seed: 5, duration: 140 })}
+    <g opacity="0.85">${graduations(cx, cy, 140, 160, t)}</g>
+    <g class="rise" style="--delay:0.1s">${crest(cx, cy + 12, 196, t)}</g>
+    ${type(X, 112, p.eyebrow, { font: 'mono', size: 13, fill: t.muted, spacing: 3 })}
+    ${gildedText(X - 2, 194, p.name, t, { font: 'displayHeavy', size: titleSize, spacing: 2, id: 'giltName' })}
+    <g class="rise" style="--delay:0.5s">
+      ${type(X, 240, p.role, { font: 'display', size: 22, fill: t.accent, spacing: 2 })}
+      ${type(X, 276, p.about, { font: 'mono', size: 16.5, fill: t.muted })}
+    </g>
+    <g class="fade" style="--delay:0.7s">${rule(X, 950, 306, t)}</g>
+    ${oaths}
+    <g class="rise" style="--delay:1.8s">
+      ${type(X, 548, p.quest.label, { font: 'mono', size: 12, fill: t.muted, spacing: 3 })}
+      ${type(X, 576, p.quest.value, { font: 'display', size: questSize, fill: t.ink, spacing: 0.5 })}
+      <path d="M${X} 590H${X + measure(p.quest.value, { font: 'display', size: questSize, spacing: 0.5 })}" stroke="${t.accent}" stroke-width="1.5" stroke-dasharray="9 6"/>
+    </g>
+    ${type(1000, 112, 'PLAN OF THE WORKS', { font: 'mono', size: 13, fill: t.muted, spacing: 3 })}
+    ${towers}${roads}${dims}
+    <g class="fade" style="--delay:2.2s">${seal(980, iy1 - 60, 34, '000', t)}</g>
+    ${block}`;
+  const title = `${p.name} — ${p.role}. ${p.about}. Focus: ${p.focus.map(([, n, d]) => `${n.toLowerCase()} (${d})`).join('; ')}.`;
+  return svgDoc(W, H, body, { title });
 }
 
-// ── Project drawing: components, edges, notes and a title block from data ──
+// ── Project sheet: towers, roads, notes and a title block from data ────────
 function project(d, t) {
   const W = 1600, H = 720;
-  const frame = border(W, H, t, { cols: 8, rows: 4 });
-  const { x0: ix0, x1: ix1, y1: iy1 } = frame.inner;
-  const comps = d.components.map((c) => box(c.x, c.y, c.w, c.h, c.title, c.lines, t, { planned: c.planned })).join('');
-  const edges = d.edges
-    .map((e) => arrow(e.points, t, { label: e.label, labelAt: e.labelAt, labelAnchor: e.labelAnchor, planned: e.planned }))
-    .join('');
+  const f = frame(W, H, t);
+  const { x0: ix0, x1: ix1, y1: iy1 } = f.inner;
+  const towers = d.components.map((c, i) =>
+    tower(c.x, c.y, c.w, c.h, c.title, c.lines, t, { planned: c.planned, delay: 0.2 + i * 0.2, flag: i === 0 })).join('');
+  const roads = d.edges.map((e, i) =>
+    road(e.points, t, { label: e.label, labelAt: e.labelAt, labelAnchor: e.labelAnchor, planned: e.planned, delay: 1 + i * 0.2 })).join('');
   let ny = 152;
   const notes = d.notes.map((lines, i) => {
-    const s = lines.map((l, j) => text(1268, ny + j * 24, l, { t, size: 15, family: FONT.mono })).join('');
-    const out = `${text(1240, ny, `${i + 1}.`, { t, size: 15, family: FONT.mono, color: t.accent })}${s}`;
-    ny += lines.length * 24 + 14;
+    const s = lines.map((l, j) => type(1272, ny + j * 24, l, { font: 'mono', size: 14.5, fill: t.ink })).join('');
+    const out = `<g class="rise" style="--delay:${1.4 + i * 0.2}s">${type(1240, ny, `${roman(i + 1)}.`, { font: 'display', size: 15, fill: t.accent })}${s}</g>`;
+    ny += lines.length * 24 + 16;
     return out;
   }).join('');
-  const block = titleBlock(ix0 + 520, iy1 - 96, ix1 - ix0 - 520, [
-    { h: 48, cells: [{ label: 'TITLE', value: `${d.title} — ${d.subtitle}`, w: 0.72, size: 18, weight: 600 }, { label: 'DWG NO', value: d.number, w: 0.28, mono: true, accent: true }] },
-    { h: 48, cells: [{ label: 'SOURCE', value: d.link, w: 0.5, mono: true, size: 16 }, { label: 'REV', value: d.revision, w: 0.25, mono: true }, { label: 'DATE', value: d.date, w: 0.25, mono: true }] },
+  const bx = ix0 + 520;
+  const block = titleBlock(bx, iy1 - 92, ix1 - bx, [
+    { cells: [{ label: 'TITLE', value: `${d.title} — ${d.subtitle}`, w: 0.72, size: fit(`${d.title} — ${d.subtitle}`, (ix1 - bx) * 0.72 - 20, { font: 'display', max: 17, min: 12, spacing: 0.5 }) }, { label: 'DWG NO', value: d.number, w: 0.28, mono: true, accent: true }] },
+    { cells: [{ label: 'SOURCE', value: d.link, w: 0.5, mono: true, size: 15 }, { label: 'REV', value: d.revision, w: 0.25, mono: true }, { label: 'DATE', value: d.date, w: 0.25, mono: true }] },
   ], t);
-
-  return svgDoc(W, H, `${grid(W, H, t)}${frame.svg}
-    ${text(90, 104, 'SYSTEM ARRANGEMENT', { t, size: 15, family: FONT.mono, color: t.muted, spacing: 3 })}
-    ${comps}${edges}
-    <line x1="1220" y1="70" x2="1220" y2="${iy1 - 116}" stroke="${t.ink}" stroke-width="1.5"/>
-    ${text(1240, 104, 'NOTES', { t, size: 15, family: FONT.mono, color: t.muted, spacing: 3 })}
+  const body = `${defs(t, W, H)}
+    ${particles(W, H, t, { count: 26, seed: d.number.length * 7 + d.id.length })}
+    ${f.svg}
+    ${type(90, 106, 'PLAN OF THE WORKS', { font: 'mono', size: 14, fill: t.muted, spacing: 3 })}
+    ${towers}${roads}
+    <path d="M1220 72V${iy1 - 112}" stroke="${t.ink}" stroke-width="1.5"/>
+    ${type(1240, 106, 'NOTES', { font: 'mono', size: 14, fill: t.muted, spacing: 3 })}
     ${notes}
-    ${block}`);
+    <g class="fade" style="--delay:2s">${seal(ix0 + 470, iy1 - 46, 36, d.number.replace('WFP-', ''), t)}</g>
+    ${block}`;
+  const title = `${d.title}: ${d.subtitle.toLowerCase()}. Components: ${d.components.map((c) => `${c.title}${c.planned ? ' (planned)' : ''} — ${c.lines.join(', ')}`).join('; ')}. Notes: ${d.notes.map((n) => n.join(' ')).join(' ')}`;
+  return svgDoc(W, H, body, { title });
 }
 
-function avatar(t) {
-  const S = 460;
-  return svgDoc(S, S, `${grid(S, S, t, { minor: 20, major: 100 })}${mark(S / 2, S / 2, 170, t, { number: '000' })}`);
+// ── Armory: the bill of materials as engraved plaques ──────────────────────
+function armory(items, t) {
+  const W = 1600, H = 560;
+  const f = frame(W, H, t, { rows: 3 });
+  const pw = 352, ph = 178, gap = 24, x0 = 60, y0 = 122;
+  const plaques = items.map((it, i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const x = x0 + col * (pw + gap), y = y0 + row * (ph + gap);
+    const itemLines = wrap(it.items, pw - 40, { font: 'mono', size: 15 }, ' · ').map((l, j, all) => (j < all.length - 1 ? `${l} ·` : l));
+    const used = wrap(it.usedIn, pw - 40, { font: 'mono', size: 13 });
+    const clip = `plaque${i}`;
+    return `<g class="rise" style="--delay:${0.15 * i}s">
+      <rect x="${x}" y="${y}" width="${pw}" height="${ph}" fill="${t.fill}" stroke="${t.ink}" stroke-width="2"/>
+      <rect x="${x + 6}" y="${y + 6}" width="${pw - 12}" height="${ph - 12}" fill="none" stroke="${t.goldFlat}" stroke-width="1"/>
+      <path d="M${x + 20} ${y + 54}H${x + pw - 20}" stroke="${t.ink}" stroke-width="1"/>
+      ${type(x + 20, y + 40, `${roman(i + 1)}`, { font: 'display', size: 20, fill: t.accent })}
+      ${type(x + 36 + measure(roman(i + 1), { font: 'display', size: 20 }), y + 40, it.title, { font: 'display', size: 18, fill: t.ink, spacing: 1.5 })}
+      ${itemLines.map((l, j) => type(x + 20, y + 82 + j * 22, l, { font: 'mono', size: 15, fill: t.ink })).join('')}
+      ${type(x + 20, y + ph - 22 - (used.length - 1) * 18 - 16, 'USED IN', { font: 'mono', size: 10.5, fill: t.muted, spacing: 1 })}
+      ${used.map((l, j) => type(x + 20, y + ph - 22 - (used.length - 1 - j) * 18, l, { font: 'mono', size: 13, fill: t.muted })).join('')}
+      <clipPath id="${clip}"><rect x="${x}" y="${y}" width="${pw}" height="${ph}"/></clipPath>
+      <g clip-path="url(#${clip})"><rect class="shine" x="${x}" y="${y}" width="120" height="${ph}" fill="url(#shine)" opacity="0.3" style="--from:-160px; --to:${pw + 40}px; --d:9s; --delay:${2 + i * 0.6}s"/></g>
+    </g>`;
+  }).join('');
+  const body = `${defs(t, W, H)}
+    ${particles(W, H, t, { count: 18, seed: 41 })}
+    ${f.svg}
+    ${type(60, 100, 'ARMORY', { font: 'displayHeavy', size: 26, fill: t.ink, spacing: 3 })}
+    ${type(60 + measure('ARMORY', { font: 'displayHeavy', size: 26, spacing: 3 }) + 22, 99, 'BILL OF MATERIALS, EACH ITEM BACKED BY A PUBLIC REPOSITORY OR MARKED AS COURSEWORK', { font: 'mono', size: 13, fill: t.muted, spacing: 1 })}
+    ${plaques}`;
+  const title = `Armory (bill of materials): ${items.map((it) => `${it.title.toLowerCase()} — ${it.items}, used in ${it.usedIn}`).join('; ')}.`;
+  return svgDoc(W, H, body, { title });
+}
+
+// ── Divider: a rune line with a glint travelling along it ──────────────────
+function divider(t) {
+  const W = 1600, H = 56;
+  const glint = `M60 28H1540`;
+  const body = `${runeLine(60, 1540, 28, t, { seed: 9 })}
+    <circle class="courier" r="3.5" fill="${t.name === 'dark' ? '#FFFFFF' : t.glow}" filter="url(#soft)" style="offset-path: path('${glint}'); --d:9s; --delay:0s"/>`;
+  return svgDoc(W, H, `<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.gold[0]}"/><stop offset="1" stop-color="${t.gold[2]}"/></linearGradient><filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>${body}`, { title: 'Section divider' });
+}
+
+// ── Avatar: the crest on a frost-blue field, rendered to PNG ───────────────
+function avatar(t, S) {
+  const c = S / 2;
+  const body = `${defs(t, S, S)}
+    <circle cx="${c}" cy="${c}" r="${S * 0.36}" fill="url(#aura)"/>
+    ${runeRing(c, c, S * 0.43, t, { count: 30, s: S / 520, seed: 5 }).replace(/ style="[^"]*"/, '')}
+    ${graduations(c, c, S * 0.33, S * 0.375, t)}
+    ${crest(c, c + S * 0.035, S * 0.42, t, { animate: false })}`;
+  return staticDoc(S, S, body);
 }
 
 const profile = readJson('profile.json');
 const projects = readJson('projects.json');
+const items = readJson('armory.json');
 for (const [name, t] of Object.entries(THEMES)) {
-  write(`header-${name}`, header(profile, t));
-  for (const d of projects) write(`projects/${d.id}-${name}`, project(d, t));
+  write(`header-${name}.svg`, header(profile, t));
+  for (const d of projects) write(`projects/${d.id}-${name}.svg`, project(d, t));
+  write(`armory-${name}.svg`, armory(items, t));
+  write(`divider-${name}.svg`, divider(t));
 }
-write('avatar', avatar(THEMES.light));
+const avatarSvg = avatar({ ...THEMES.dark, bg: '#16406F', bgEdge: '#04111F', gridMinor: '#123A62', gridMajor: '#1D4D7E' }, 1024);
+write('src/avatar.svg', avatarSvg);
+for (const size of [1024, 460]) {
+  const png = new Resvg(avatarSvg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+  mkdirSync(join(root, 'assets'), { recursive: true });
+  writeFileSync(join(root, 'assets', size === 460 ? 'avatar.png' : `avatar-${size}.png`), png);
+  console.log(`  assets/${size === 460 ? 'avatar.png' : `avatar-${size}.png`}  ${(png.length / 1024).toFixed(0)} KB`);
+}
