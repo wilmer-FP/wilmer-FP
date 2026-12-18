@@ -95,7 +95,8 @@ export function defs(t, w, h) {
   <rect width="${w}" height="${h}" fill="url(#grid)" opacity="0.85"/>`;
 }
 
-// Keyframes used across the sheets. Everything stops for readers who ask for reduced motion.
+// Keyframes used across the sheets. Motion runs for every reader, whatever their system's
+// reduced-motion setting.
 export const MOTION = `
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -118,11 +119,7 @@ export const MOTION = `
   .pulse { animation: pulse 3.2s ease-in-out infinite; }
   .flicker { animation: flicker 2.6s ease-in-out infinite; }
   .shine { animation: sweep var(--d, 6s) ease-in-out var(--delay, 0s) infinite; }
-  .particle { opacity: 0; animation: fall var(--d) linear var(--delay) infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
-    .draw { stroke-dashoffset: 0; } .rise, .fade { opacity: 1; } .particle, .courier, .shine, .kindle { display: none; }
-  }`;
+  .particle { opacity: 0; animation: fall var(--d) linear var(--delay) infinite; }`;
 
 export const svgDoc = (w, h, body, { title, css = '' } = {}) =>
   svgOpen(w, h, title) + `<style>${MOTION}${css}</style>${body}${glyphDefs()}</svg>`;

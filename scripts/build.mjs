@@ -216,8 +216,7 @@ function scribe(lines, t) {
     @keyframes scribble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg) translateY(-3px); } }
     .caret { animation: caret ${T.toFixed(2)}s linear infinite; }
     .caret rect { animation: blink 1s step-end infinite; }
-    .quill { transform-origin: 118px 112px; animation: scribble .9s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .caret { display: none; } }`;
+    .quill { transform-origin: 118px 112px; animation: scribble .9s ease-in-out infinite; }`;
   const lozenge = (x, y) => `<path d="M${x} ${y - 8}L${x + 8} ${y}L${x} ${y + 8}L${x - 8} ${y}Z" fill="url(#gold)" stroke="${t.ink}" stroke-width="1"/>`;
   const quill = `<g class="quill">
       <path d="M118 112C126 82 146 50 176 26C170 58 150 90 124 112Z" fill="url(#gold)" stroke="${t.keyline}" stroke-width="1.6" stroke-linejoin="round"/>

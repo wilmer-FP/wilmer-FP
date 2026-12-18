@@ -193,8 +193,7 @@ export function wyrmSheet(weeks, total, t) {
     .wing { transform-box: view-box; transform-origin: 0 0; animation: flap .42s ease-in-out infinite alternate; }
     .breath { transform-origin: 24px 0; animation: breathe .5s ease-in-out infinite; }
     .prey { transform-box: fill-box; transform-origin: center; animation-duration: ${T.toFixed(2)}s; animation-timing-function: linear; animation-iteration-count: infinite; }
-    ${keyframes.join('')}
-    @media (prefers-reduced-motion: reduce) { .seg { display: none; } }`;
+    ${keyframes.join('')}`;
 
   const svg = `${defs(t, W, H)}
     <defs>

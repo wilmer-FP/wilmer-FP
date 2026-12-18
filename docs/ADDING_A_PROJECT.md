@@ -6,7 +6,7 @@
    - `notes`: facts for the notes column, each note a list of lines of at most 30 characters.
    - `revision`, `date`, `link`: the project's latest release, its month and the repository path.
 2. Run `npm run build`. It writes `assets/projects/<id>-light.svg` and `-dark.svg`.
-3. Open both SVGs in a browser, wait for the motion to settle, and check that no text crosses a line or leaves its tower. Check once more with reduced motion turned on.
+3. Open both SVGs in a browser, wait for the motion to settle, and check that no text crosses a line or leaves its tower.
 4. In `README.md`, add the project under **The works** with the same structure as DermAI: a one-line description with links, then the `<picture>` with both themes and alt text that describes the drawing.
 5. If the project introduces a technology, add it to `data/armory.json` and to `docs/EVIDENCE.md`.
 6. If something in **Next quests** is now built, move it out of that table and, in the header drawing (`header()` in `scripts/build.mjs`), draw its towers and roads as built instead of planned.

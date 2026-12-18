@@ -48,7 +48,7 @@ A flat-topped shield with a blueprint field and the interlaced **W·F** monogram
 
 ## Motion
 
-Animation is CSS inside each SVG: towers and notes rise in on load, outlines draw themselves, couriers with a halo travel the built roads, a highlight sweeps across gilded text, the rune ring turns while its runes kindle one after another, frost falls (dark) or gilded dust rises (light), the scribe's quill types its lines, and the wyrm (frost or fire) hunts across the contribution calendar. Every animation stops under `prefers-reduced-motion: reduce`, and the sheet stays complete without it.
+Animation is CSS inside each SVG: towers and notes rise in on load, outlines draw themselves, couriers with a halo travel the built roads, a highlight sweeps across gilded text, the rune ring turns while its runes kindle one after another, frost falls (dark) or gilded dust rises (light), the scribe's quill types its lines, and the wyrm (frost or fire) hunts across the contribution calendar. Motion runs for every visitor, including those whose system asks for reduced motion; this is a deliberate choice for the profile. The sheets are images, so a visitor can scroll past them, and no animation flashes more than three times a second.
 
 ## Rules
 
