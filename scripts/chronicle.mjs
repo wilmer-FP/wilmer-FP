@@ -1,4 +1,5 @@
-// Renders the chronicle sheet (live GitHub numbers) in both themes.
+// Renders the chronicle sheet (live GitHub numbers) and the wyrm's hunt over the
+// contribution calendar, in both themes.
 // In CI: GITHUB_TOKEN=... node scripts/chronicle.mjs <login> <out-dir>
 // Offline: node scripts/chronicle.mjs --fixture <file.json> <out-dir>  (layout checks only)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -6,11 +7,12 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES, defs, fitSize, frame, particles, svgDoc } from './lib/codex.mjs';
 import { measure, type } from './lib/type.mjs';
+import { wyrmSheet } from './lib/wyrm.mjs';
 
 const QUERY = `query($login: String!) {
   user(login: $login) {
     contributionsCollection {
-      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
     }
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
       totalCount
@@ -121,7 +123,11 @@ async function main() {
   }
   const summary = summarize(user);
   mkdirSync(out, { recursive: true });
-  for (const [name, t] of Object.entries(THEMES)) writeFileSync(join(out, `chronicle-${name}.svg`), chronicle(summary, t));
+  const { weeks, totalContributions } = user.contributionsCollection.contributionCalendar;
+  for (const [name, t] of Object.entries(THEMES)) {
+    writeFileSync(join(out, `chronicle-${name}.svg`), chronicle(summary, t));
+    writeFileSync(join(out, `wyrm-${name}.svg`), wyrmSheet(weeks, totalContributions, t));
+  }
   console.log(JSON.stringify(summary));
 }
 
