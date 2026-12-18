@@ -1,16 +1,16 @@
 {
   "name": "wilmer-fp-profile",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Sources of the wilmer-FP GitHub profile: blueprint-style drawings rendered to PNG.",
+  "description": "Sources of the wilmer-FP GitHub profile: codex-style sheets rendered to animated SVG.",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "chronicle": "node scripts/chronicle.mjs"
   },
   "devDependencies": {
     "@expo-google-fonts/cinzel": "0.4.2",
     "@expo-google-fonts/ibm-plex-mono": "0.4.2",
-    "@expo-google-fonts/ibm-plex-sans-condensed": "0.4.1",
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.2"
   }

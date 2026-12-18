@@ -29,6 +29,11 @@
     "number": "WFP-000",
     "scale": "1:1",
     "sheet": "01 / 01",
-    "revision": "C · 2026-12"
+    "revision": "D · 2026-12"
+  },
+  "eyebrow": "CODEX · ENGINEERING PROFILE",
+  "quest": {
+    "label": "CURRENT QUEST",
+    "value": "Run DermAI analyses through pgconveyor"
   }
 }
