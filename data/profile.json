@@ -35,5 +35,12 @@
   "quest": {
     "label": "CURRENT QUEST",
     "value": "Run DermAI analyses through pgconveyor"
-  }
+  },
+  "scroll": [
+    "Backend engineer in training · Pamplona, Colombia",
+    "Building pgconveyor: a job queue inside PostgreSQL",
+    "DermAI: skin-lesion analysis in the browser or behind an API",
+    "Shipping machine-learning models as tested software",
+    "Current quest: run DermAI analyses through pgconveyor"
+  ]
 }

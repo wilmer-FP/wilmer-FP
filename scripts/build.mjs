@@ -90,11 +90,11 @@ function header(p, t) {
 
   const cx = 252, cy = 332;
   const body = `${defs(t, W, H)}
-    ${particles(W, H, t, { count: 42, seed: 21 })}
+    ${particles(W, H, t, { count: 72, seed: 21 })}
     ${f.svg}
     <circle class="pulse" cx="${cx}" cy="${cy}" r="200" fill="url(#aura)"/>
-    ${runeRing(cx, cy, 182, t, { count: 28, s: 0.95, seed: 5, duration: 140 })}
-    <g opacity="0.85">${graduations(cx, cy, 140, 160, t)}</g>
+    ${runeRing(cx, cy, 182, t, { count: 28, s: 0.95, seed: 5, duration: 60, kindle: 5.6 })}
+    <g opacity="0.85" style="animation: spinBack 90s linear infinite; transform-origin: ${cx}px ${cy}px">${graduations(cx, cy, 140, 160, t)}</g>
     <g class="rise" style="--delay:0.1s">${crest(cx, cy + 12, 196, t)}</g>
     ${type(X, 112, p.eyebrow, { font: 'mono', size: 13, fill: t.muted, spacing: 3 })}
     ${gildedText(X - 2, 194, p.name, t, { font: 'displayHeavy', size: titleSize, spacing: 2, id: 'giltName' })}
@@ -186,6 +186,56 @@ function armory(items, t) {
   return svgDoc(W, H, body, { title });
 }
 
+// ── Scribe: lines typed and erased one after another, with a quill and a caret ──
+function scribe(lines, t) {
+  const W = 1600, H = 150;
+  const size = 32, X0 = 196, base = 90;
+  const typeStep = 0.06, eraseStep = 0.022, hold = 1.9, gap = 0.4;
+  const spans = lines.map((l) => {
+    const n = [...l].length;
+    return { l, n, w: measure(l, { font: 'mono', size }), type: n * typeStep, erase: n * eraseStep };
+  });
+  const T = spans.reduce((a, s) => a + s.type + hold + s.erase + gap, 0);
+  const pc = (v) => `${((v / T) * 100).toFixed(3)}%`;
+  const clips = [], texts = [], caret = ['0% { transform: translateX(0); }'];
+  let t0 = 0;
+  spans.forEach((sp, i) => {
+    const a = t0, b = a + sp.type, c = b + hold, d = c + sp.erase;
+    const steps = `steps(${sp.n}, end)`;
+    clips.push(`@keyframes line${i} { 0% { transform: scaleX(0); } ${pc(a)} { transform: scaleX(0); animation-timing-function: ${steps}; } ${pc(b)} { transform: scaleX(1); animation-timing-function: linear; } ${pc(c)} { transform: scaleX(1); animation-timing-function: ${steps}; } ${pc(d)} { transform: scaleX(0); } 100% { transform: scaleX(0); } }
+      .clip${i} { transform-origin: ${X0}px 0; animation: line${i} ${T.toFixed(2)}s linear infinite; ${i ? 'transform: scaleX(0);' : ''} }`);
+    caret.push(`${pc(a)} { transform: translateX(0); animation-timing-function: ${steps}; } ${pc(b)} { transform: translateX(${sp.w.toFixed(1)}px); animation-timing-function: linear; } ${pc(c)} { transform: translateX(${sp.w.toFixed(1)}px); animation-timing-function: ${steps}; } ${pc(d)} { transform: translateX(0); }`);
+    texts.push(`<clipPath id="cp${i}"><rect class="clip${i}" x="${X0}" y="${base - 40}" width="${sp.w + 4}" height="56"/></clipPath>
+      <g clip-path="url(#cp${i})">${type(X0, base, sp.l, { font: 'mono', size, fill: t.ink })}</g>`);
+    t0 = d + gap;
+  });
+  caret.push('100% { transform: translateX(0); }');
+  const css = `${clips.join('\n')}
+    @keyframes caret { ${caret.join(' ')} }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes scribble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg) translateY(-3px); } }
+    .caret { animation: caret ${T.toFixed(2)}s linear infinite; }
+    .caret rect { animation: blink 1s step-end infinite; }
+    .quill { transform-origin: 118px 112px; animation: scribble .9s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .caret { display: none; } }`;
+  const lozenge = (x, y) => `<path d="M${x} ${y - 8}L${x + 8} ${y}L${x} ${y + 8}L${x - 8} ${y}Z" fill="url(#gold)" stroke="${t.ink}" stroke-width="1"/>`;
+  const quill = `<g class="quill">
+      <path d="M118 112C126 82 146 50 176 26C170 58 150 90 124 112Z" fill="url(#gold)" stroke="${t.keyline}" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M121 110L170 34M134 86L147 82M142 72L157 69M151 59L165 56M127 98L138 95" stroke="${t.keyline}" stroke-width="1.1" opacity="0.7"/>
+      <path d="M118 112L112 126L122 116Z" fill="${t.keyline}"/>
+    </g>`;
+  const body = `${defs(t, W, H)}
+    <rect x="16" y="16" width="${W - 32}" height="${H - 32}" fill="none" stroke="${t.ink}" stroke-width="1.5"/>
+    <rect x="26" y="26" width="${W - 52}" height="${H - 52}" fill="none" stroke="${t.ink}" stroke-width="3"/>
+    <rect x="33" y="33" width="${W - 66}" height="${H - 66}" fill="none" stroke="${t.goldFlat}" stroke-width="1" opacity="0.7"/>
+    ${lozenge(26, 26)}${lozenge(W - 26, 26)}${lozenge(26, H - 26)}${lozenge(W - 26, H - 26)}
+    ${quill}
+    ${type(X0 - 34, base, '›', { font: 'mono', size, fill: t.accent })}
+    ${texts.join('')}
+    <g class="caret"><rect x="${X0 + 2}" y="${base - 30}" width="3" height="38" fill="${t.goldFlat}"/></g>`;
+  return svgDoc(W, H, body, { title: `Scribe: ${lines.join(' / ')}`, css });
+}
+
 // ── Divider: a rune line with a glint travelling along it ──────────────────
 function divider(t) {
   const W = 1600, H = 56;
@@ -214,6 +264,7 @@ for (const [name, t] of Object.entries(THEMES)) {
   for (const d of projects) write(`projects/${d.id}-${name}.svg`, project(d, t));
   write(`armory-${name}.svg`, armory(items, t));
   write(`divider-${name}.svg`, divider(t));
+  write(`scribe-${name}.svg`, scribe(profile.scroll, t));
 }
 const avatarSvg = avatar({ ...THEMES.dark, bg: '#16406F', bgEdge: '#04111F', gridMinor: '#123A62', gridMajor: '#1D4D7E' }, 1024);
 write('src/avatar.svg', avatarSvg);

@@ -107,18 +107,21 @@ export const MOTION = `
   @keyframes pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
   @keyframes flicker { 0%, 100% { opacity: 0.8; } 20% { opacity: 1; } 45% { opacity: 0.62; } 70% { opacity: 0.95; } }
   @keyframes wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-7deg) scaleX(0.92); } }
+  @keyframes kindle { 0%, 100% { opacity: 0; } 6% { opacity: 1; } 22% { opacity: 0; } }
+  @keyframes halo { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 0.7; transform: scale(1.25); } }
   @keyframes fall { from { transform: translate(0, -40px); opacity: 0; } 12% { opacity: var(--o); } 88% { opacity: var(--o); } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--d, 1.6s) cubic-bezier(.6,.1,.3,1) var(--delay, 0s) forwards; }
   .rise { opacity: 0; animation: rise .9s ease-out var(--delay, 0s) forwards; }
   .fade { opacity: 0; animation: fade 1.2s ease-out var(--delay, 0s) forwards; }
   .courier { offset-rotate: 0deg; animation: travel var(--d, 2.4s) linear var(--delay, 0s) infinite; }
+  .kindle { opacity: 0; animation: kindle var(--d) linear var(--delay) infinite; }
   .pulse { animation: pulse 3.2s ease-in-out infinite; }
   .flicker { animation: flicker 2.6s ease-in-out infinite; }
   .shine { animation: sweep var(--d, 6s) ease-in-out var(--delay, 0s) infinite; }
   .particle { opacity: 0; animation: fall var(--d) linear var(--delay) infinite; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
-    .draw { stroke-dashoffset: 0; } .rise, .fade { opacity: 1; } .particle, .courier, .shine { display: none; }
+    .draw { stroke-dashoffset: 0; } .rise, .fade { opacity: 1; } .particle, .courier, .shine, .kindle { display: none; }
   }`;
 
 export const svgDoc = (w, h, body, { title, css = '' } = {}) =>
@@ -206,19 +209,25 @@ export function rune(i, x, y, s, t, { stroke } = {}) {
 }
 
 // A ring of runes around (cx, cy), spinning slowly.
-export function runeRing(cx, cy, r, t, { count = 24, s = 1, seed = 7, reverse = false, duration = 120, stroke } = {}) {
+export function runeRing(cx, cy, r, t, { count = 24, s = 1, seed = 7, reverse = false, duration = 120, stroke, kindle = 0 } = {}) {
   const next = random(seed);
   const glyphs = [];
+  const lights = [];
   for (let i = 0; i < count; i++) {
     const a = (360 / count) * i;
     const g = Math.floor(next() * RUNES.length);
     glyphs.push(`<g transform="rotate(${a} ${cx} ${cy})">${rune(g, cx - 5 * s, cy - r - 8 * s, s, t, { stroke })}</g>`);
+    if (kindle) {
+      const delay = ((kindle / count) * i).toFixed(2);
+      lights.push(`<g class="kindle" style="--d:${kindle}s; --delay:${delay}s" transform="rotate(${a} ${cx} ${cy})">${rune(g, cx - 5 * s, cy - r - 8 * s, s, t, { stroke: t.glow })}</g>`);
+    }
   }
   const anim = `animation: ${reverse ? 'spinBack' : 'spin'} ${duration}s linear infinite; transform-origin: ${cx}px ${cy}px;`;
   return `<g style="${anim}">
     <circle cx="${cx}" cy="${cy}" r="${r + 12 * s}" fill="none" stroke="${t.ink}" stroke-width="1.5"/>
     <circle cx="${cx}" cy="${cy}" r="${r - 12 * s}" fill="none" stroke="${t.ink}" stroke-width="1"/>
     ${glyphs.join('')}
+    ${lights.length ? `<g filter="url(#soft)">${lights.join('')}</g><g>${lights.join('')}</g>` : ''}
   </g>`;
 }
 
@@ -388,7 +397,7 @@ export function road(points, t, { planned = false, label, labelAt, labelAnchor =
   if (!planned) {
     const dur = Math.max(1.4, len / speed);
     for (let i = 0; i < couriers; i++) {
-      parts.push(`<circle class="courier" r="4.5" fill="${t.accent}" stroke="${t.ink}" stroke-width="1" style="offset-path: path('${d}'); --d:${dur.toFixed(2)}s; --delay:${(delay + 1.2 + (dur / couriers) * i).toFixed(2)}s"/>`);
+      parts.push(`<g class="courier" style="offset-path: path('${d}'); --d:${dur.toFixed(2)}s; --delay:${(delay + 1.2 + (dur / couriers) * i).toFixed(2)}s"><circle r="10" fill="${t.glow}" opacity="0.35" filter="url(#soft)" style="animation: halo 1.2s ease-in-out infinite"/><circle r="4.5" fill="${t.accent}" stroke="${t.ink}" stroke-width="1"/></g>`);
     }
   }
   if (label) parts.push(type(labelAt[0], labelAt[1], label, { font: 'mono', size: 12.5, fill: t.muted, anchor: labelAnchor, spacing: 1 }));
