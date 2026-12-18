@@ -3,6 +3,11 @@
   <img src="assets/header-light.svg" width="100%" alt="Codex sheet WFP-000: the W·F crest, a shield with a mural crown and two crossed drafting dividers inside a ring of runes, beside the name Wilmer Flórez, backend engineer in training, Systems Engineering student in Pamplona, Colombia. Focus: I backend (APIs, data models and PostgreSQL), II distributed systems (queues, sync, failure handling), III applied ML (models that ship as tested software). Current quest: run DermAI analyses through pgconveyor. The plan of the works shows a built client, API and PostgreSQL drawn as towers, with couriers moving along the built roads, and a built job queue (pgconveyor, in Go); the Python worker and the links between the queue and the API are planned and drawn with dashed lines.">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scribe-dark.svg">
+  <img src="assets/scribe-light.svg" width="100%" alt="A quill writes, one line at a time: Backend engineer in training · Pamplona, Colombia. Building pgconveyor: a job queue inside PostgreSQL. DermAI: skin-lesion analysis in the browser or behind an API. Shipping machine-learning models as tested software. Current quest: run DermAI analyses through pgconveyor.">
+</picture>
+
 I build backend systems the way they are drawn here: components with clear contracts, tests that run against a real database, and an honest note of what is built and what is still planned. Dashed lines mean planned; couriers only travel on roads that exist.
 
 <sub>ES — Estudiante de Ingeniería de Sistemas en Pamplona, Colombia. Construyo backend, sistemas distribuidos y ML aplicado; las líneas discontinuas indican lo que aún está planeado.</sub>
@@ -49,8 +54,8 @@ Rendered every day from the GitHub API by [a workflow in this repository](.githu
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wilmer-FP/wilmer-FP/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/wilmer-FP/wilmer-FP/output/snake-light.svg" width="100%" alt="Contribution grid of the last year, eaten cell by cell by a snake.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wilmer-FP/wilmer-FP/output/wyrm-dark.svg">
+  <img src="https://raw.githubusercontent.com/wilmer-FP/wilmer-FP/output/wyrm-light.svg" width="100%" alt="The wyrm's hunt: the contribution calendar of the last year, where a winged wyrm (frost in the dark theme, fire in the light theme) flies over the grid and consumes every day that has contributions.">
 </picture>
 
 ## Next quests
