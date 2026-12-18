@@ -20,11 +20,7 @@
   .pulse { animation: pulse 3.2s ease-in-out infinite; }
   .flicker { animation: flicker 2.6s ease-in-out infinite; }
   .shine { animation: sweep var(--d, 6s) ease-in-out var(--delay, 0s) infinite; }
-  .particle { opacity: 0; animation: fall var(--d) linear var(--delay) infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
-    .draw { stroke-dashoffset: 0; } .rise, .fade { opacity: 1; } .particle, .courier, .shine, .kindle { display: none; }
-  }</style><defs>
+  .particle { opacity: 0; animation: fall var(--d) linear var(--delay) infinite; }</style><defs>
     <radialGradient id="vignette" cx="50%" cy="45%" r="75%">
       <stop offset="0.55" stop-color="#EEE4CC"/><stop offset="1" stop-color="#D9C9A3"/>
     </radialGradient>
