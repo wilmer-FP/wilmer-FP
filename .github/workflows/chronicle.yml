@@ -1,0 +1,58 @@
+name: Chronicle
+
+# Renders the live sheets (chronicle and contribution snake) and publishes them to the
+# `output` branch, which the README reads. The branch holds only generated files.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "package*.json"
+      - ".github/workflows/chronicle.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chronicle
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Render the chronicle
+        run: node scripts/chronicle.mjs "${{ github.repository_owner }}" dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#F2B544&color_dots=#0F2F50,#1E4A86,#3F72AD,#8FB0CC,#E3EEF7
+            dist/snake-light.svg?color_snake=#A3322A&color_dots=#E2D5B6,#D2BC8C,#B8862B,#8A5F12,#2B2420
+
+      - name: Publish to the output branch
+        working-directory: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore: render the chronicle"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
