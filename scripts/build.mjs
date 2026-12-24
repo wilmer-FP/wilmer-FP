@@ -65,19 +65,19 @@ function header(p, t) {
     tower(1000, 152, 140, 74, 'CLIENT', ['React · TS'], t, { delay: 0.4 }),
     tower(1190, 152, 140, 74, 'API', ['FastAPI'], t, { delay: 0.6, flag: true }),
     tower(1380, 152, 140, 74, 'POSTGRESQL', ['16'], t, { delay: 0.8, titleSize: 17 }),
-    tower(1190, 324, 140, 74, 'JOB QUEUE', ['pgconveyor · Go'], t, { delay: 1.0, titleSize: 17 }),
-    tower(1380, 324, 140, 74, 'WORKER', ['Python'], t, { planned: true, delay: 1.2 }),
+    tower(1190, 324, 140, 74, 'JOB QUEUE', ['pgconveyor'], t, { delay: 1.0, titleSize: 17 }),
+    tower(1380, 324, 140, 74, 'WORKER', ['Go · Python'], t, { delay: 1.2 }),
   ].join('');
   const roads = [
     road([[1140, 189], [1190, 189]], t, { delay: 1.2, couriers: 1, speed: 40 }),
     road([[1330, 189], [1380, 189]], t, { delay: 1.4, couriers: 1, speed: 40 }),
-    road([[1260, 226], [1260, 313]], t, { planned: true, delay: 1.4 }),
-    road([[1330, 361], [1380, 361]], t, { planned: true, delay: 1.5 }),
-    road([[1450, 313], [1450, 226]], t, { planned: true, delay: 1.6 }),
+    road([[1260, 226], [1260, 313]], t, { delay: 1.4, couriers: 1, speed: 40 }),
+    road([[1330, 361], [1380, 361]], t, { delay: 1.5, couriers: 1, speed: 40 }),
+    road([[1450, 313], [1450, 226]], t, { delay: 1.6, couriers: 1, speed: 40 }),
   ].join('');
   const dims = `<g class="fade" style="--delay:2s">
     ${dimension(1000, 1520, 272, p.drawing.built, t, { from: 236, labelX: 1130 })}
-    ${dimension(1190, 1520, 438, p.drawing.planned, t, { from: 410 })}
+    ${dimension(1190, 1520, 438, p.drawing.queue, t, { from: 410 })}
   </g>`;
 
   const tb = p.titleBlock;

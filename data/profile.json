@@ -21,7 +21,7 @@
   ],
   "drawing": {
     "built": "BUILT · DWG WFP-101",
-    "planned": "DWG WFP-102 · LINKS PLANNED"
+    "queue": "BUILT · DWG WFP-102"
   },
   "titleBlock": {
     "title": "ENGINEERING PROFILE",
@@ -29,18 +29,19 @@
     "number": "WFP-000",
     "scale": "1:1",
     "sheet": "01 / 01",
-    "revision": "D · 2026-12"
+    "revision": "E · 2026-12"
   },
   "eyebrow": "CODEX · ENGINEERING PROFILE",
   "quest": {
     "label": "CURRENT QUEST",
-    "value": "Run DermAI analyses through pgconveyor"
+    "value": "Give pgconveyor a command line and metrics"
   },
   "scroll": [
     "Backend engineer in training · Pamplona, Colombia",
-    "Building pgconveyor: a job queue inside PostgreSQL",
+    "pgconveyor: a job queue inside PostgreSQL, for Go and Python",
     "DermAI: skin-lesion analysis in the browser or behind an API",
-    "Shipping machine-learning models as tested software",
-    "Current quest: run DermAI analyses through pgconveyor"
+    "Vigía: a landslide risk map that citizens update with photos",
+    "Veraz: photo restoration that shows what it made up",
+    "Current quest: give pgconveyor a command line and metrics"
   ]
 }
