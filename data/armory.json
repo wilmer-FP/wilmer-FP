@@ -1,10 +1,10 @@
 [
-  { "title": "BACKEND", "items": "Python · FastAPI · SQLAlchemy · Alembic", "usedIn": "DermAI backend" },
+  { "title": "BACKEND", "items": "Python · FastAPI · SQLAlchemy · Alembic", "usedIn": "DermAI; FastAPI in Vigía and Veraz" },
   { "title": "DATA", "items": "PostgreSQL 16 · 17 · PL/pgSQL", "usedIn": "DermAI storage; pgconveyor protocol; integration tests in CI" },
-  { "title": "INTERFACE", "items": "TypeScript · React", "usedIn": "DermAI frontend" },
-  { "title": "MACHINE LEARNING", "items": "PyTorch · OpenCV · ONNX Runtime", "usedIn": "DermAI model and heuristic" },
-  { "title": "QUALITY", "items": "pytest · Vitest · mypy · ruff", "usedIn": "DermAI quality checks" },
+  { "title": "INTERFACE", "items": "TypeScript · React", "usedIn": "DermAI and Vigía frontends" },
+  { "title": "MACHINE LEARNING", "items": "PyTorch · OpenCV · ONNX Runtime · XGBoost", "usedIn": "DermAI, Vigía and Veraz models" },
+  { "title": "QUALITY", "items": "pytest · Vitest · mypy · ruff", "usedIn": "DermAI; pytest, mypy and ruff in the other projects too" },
   { "title": "SYSTEMS", "items": "Go · pgx · golangci-lint", "usedIn": "pgconveyor client, worker and CI" },
-  { "title": "OPERATIONS", "items": "Docker · GitHub Actions · CodeQL", "usedIn": "DermAI and pgconveyor CI; DermAI deployment" },
+  { "title": "OPERATIONS", "items": "Docker · GitHub Actions · CodeQL", "usedIn": "CI of every project; DermAI deployment" },
   { "title": "COURSEWORK", "items": "C (OpenMP) · Java · Node.js", "usedIn": "University coursework, not public" }
 ]

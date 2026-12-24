@@ -4,7 +4,7 @@
     "number": "WFP-101",
     "title": "DERMAI",
     "subtitle": "SKIN-LESION IMAGE ANALYSIS · EDUCATIONAL PROTOTYPE",
-    "revision": "0.2.0",
+    "revision": "0.3.0",
     "date": "2026-12",
     "link": "github.com/wilmer-FP/dermai",
     "components": [
@@ -30,8 +30,8 @@
         "title": "API",
         "lines": [
           "FastAPI · SQLAlchemy 2",
-          "Alembic migrations",
-          "rate limit · demo mode"
+          "enqueues in the same tx",
+          "answers 202"
         ]
       },
       {
@@ -42,9 +42,22 @@
         "h": 140,
         "title": "POSTGRESQL 16",
         "lines": [
-          "images",
-          "analyses",
-          "model_versions"
+          "images · analyses",
+          "model_versions",
+          "pgconveyor job queue"
+        ]
+      },
+      {
+        "id": "worker",
+        "x": 950,
+        "y": 400,
+        "w": 230,
+        "h": 140,
+        "title": "WORKER",
+        "lines": [
+          "python -m app.worker",
+          "result + job in one tx",
+          "3 runs, then failed"
         ]
       },
       {
@@ -99,20 +112,37 @@
       {
         "points": [
           [
-            670,
+            1060,
             290
           ],
           [
-            670,
+            1060,
             400
+          ]
+        ],
+        "label": "JOBS",
+        "labelAt": [
+          1072,
+          350
+        ],
+        "labelAnchor": "start"
+      },
+      {
+        "points": [
+          [
+            950,
+            470
+          ],
+          [
+            820,
+            470
           ]
         ],
         "label": "IN-PROCESS",
         "labelAt": [
-          682,
-          350
-        ],
-        "labelAnchor": "start"
+          885,
+          458
+        ]
       },
       {
         "points": [
@@ -145,7 +175,7 @@
         "BEHIND THE API."
       ],
       [
-        "CI: 149 PYTHON + 100 FRONTEND",
+        "CI: 162 PYTHON + 103 FRONTEND",
         "TESTS, POSTGRESQL, CODEQL."
       ],
       [
@@ -162,8 +192,8 @@
     "id": "pgconveyor",
     "number": "WFP-102",
     "title": "PGCONVEYOR",
-    "subtitle": "JOB QUEUE ON POSTGRESQL · GO",
-    "revision": "DEV",
+    "subtitle": "JOB QUEUE ON POSTGRESQL · GO AND PYTHON",
+    "revision": "0.1.0",
     "date": "2026-12",
     "link": "github.com/wilmer-FP/pgconveyor",
     "components": [
@@ -173,11 +203,11 @@
         "y": 150,
         "w": 300,
         "h": 140,
-        "title": "PRODUCER",
+        "title": "GO CLIENT",
         "lines": [
           "Client.EnqueueTx",
           "in the app's own tx",
-          "Go · pgx v5"
+          "pgx v5"
         ]
       },
       {
@@ -199,11 +229,11 @@
         "y": 150,
         "w": 230,
         "h": 140,
-        "title": "WORKER",
+        "title": "WORKERS",
         "lines": [
           "claim · SKIP LOCKED",
           "heartbeat · fencing",
-          "retry with backoff"
+          "in Go and in Python"
         ]
       },
       {
@@ -214,11 +244,10 @@
         "h": 140,
         "title": "PYTHON CLIENT",
         "lines": [
-          "DermAI analyses",
+          "psycopg 3 · SQLAlchemy",
           "same SQL contract",
-          "milestone M5"
-        ],
-        "planned": true
+          "used by DermAI"
+        ]
       },
       {
         "id": "vectors",
@@ -232,6 +261,20 @@
           "run by every client",
           "in CI on PG 16 · 17"
         ]
+      },
+      {
+        "id": "cli",
+        "x": 950,
+        "y": 400,
+        "w": 230,
+        "h": 140,
+        "title": "CONVEYORCTL",
+        "lines": [
+          "inspect · retry · prune",
+          "Prometheus metrics",
+          "planned for 0.2"
+        ],
+        "planned": true
       }
     ],
     "edges": [
@@ -305,13 +348,12 @@
             260
           ]
         ],
-        "label": "SAME CALLS",
+        "label": "ENQUEUE",
         "labelAt": [
           472,
           380
         ],
-        "labelAnchor": "start",
-        "planned": true
+        "labelAnchor": "start"
       },
       {
         "points": [
@@ -330,6 +372,31 @@
           350
         ],
         "labelAnchor": "start"
+      },
+      {
+        "points": [
+          [
+            950,
+            470
+          ],
+          [
+            880,
+            470
+          ],
+          [
+            880,
+            345
+          ],
+          [
+            780,
+            345
+          ],
+          [
+            780,
+            290
+          ]
+        ],
+        "planned": true
       }
     ],
     "notes": [
@@ -339,18 +406,390 @@
         "FENCING TOKEN."
       ],
       [
-        "G2, G3, G5, G6 VERIFIED IN",
-        "CI ON POSTGRESQL 16 AND 17."
+        "G1 TO G7 VERIFIED IN CI:",
+        "WORKERS KILLED, POSTGRESQL",
+        "RESTARTED UNDER LOAD."
       ],
       [
-        "WORKERS NEVER WAIT ON EACH",
-        "OTHER: FOR UPDATE SKIP LOCKED."
+        "7,600 EMPTY JOBS PER SECOND",
+        "ON A DESKTOP RYZEN 5,",
+        "CONCURRENCY 64."
       ],
       [
-        "NO BENCHMARKS YET."
+        "1,000,000 FINISHED JOBS DO",
+        "NOT SLOW A CLAIM DOWN."
       ],
       [
         "DASHED: PLANNED."
+      ]
+    ]
+  },
+  {
+    "id": "vigia",
+    "number": "WFP-103",
+    "title": "VIGÍA",
+    "subtitle": "LANDSLIDE RISK MAP WITH CITIZEN REPORTS · TEAM PROJECT",
+    "revision": "0.6.0",
+    "date": "2026-12",
+    "link": "github.com/wilmer-FP/vigia",
+    "components": [
+      {
+        "id": "reports",
+        "x": 90,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "REPORTS",
+        "lines": [
+          "Telegram bot · web chat",
+          "photo and location",
+          "photo metadata removed"
+        ]
+      },
+      {
+        "id": "api",
+        "x": 520,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "API",
+        "lines": [
+          "FastAPI · SQLite",
+          "live rain · Open-Meteo",
+          "admin routes by token"
+        ]
+      },
+      {
+        "id": "map",
+        "x": 950,
+        "y": 150,
+        "w": 230,
+        "h": 140,
+        "title": "MAP",
+        "lines": [
+          "React · Leaflet",
+          "100 m grid",
+          "why: SHAP values"
+        ]
+      },
+      {
+        "id": "photo",
+        "x": 300,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "PHOTO CLASSIFIER",
+        "lines": [
+          "CLIP · ONNX Runtime",
+          "logistic regression",
+          "slide · flood · fire · none"
+        ]
+      },
+      {
+        "id": "risk",
+        "x": 740,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "RISK MODELS",
+        "lines": [
+          "XGBoost on terrain",
+          "XGBoost on rainfall",
+          "fixed matrix joins both"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "points": [
+          [
+            390,
+            220
+          ],
+          [
+            520,
+            220
+          ]
+        ],
+        "label": "PHOTO",
+        "labelAt": [
+          455,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            820,
+            220
+          ],
+          [
+            950,
+            220
+          ]
+        ],
+        "label": "RISK",
+        "labelAt": [
+          885,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            600,
+            290
+          ],
+          [
+            600,
+            345
+          ],
+          [
+            450,
+            345
+          ],
+          [
+            450,
+            400
+          ]
+        ],
+        "label": "WHAT IT SHOWS",
+        "labelAt": [
+          525,
+          333
+        ]
+      },
+      {
+        "points": [
+          [
+            740,
+            290
+          ],
+          [
+            740,
+            345
+          ],
+          [
+            890,
+            345
+          ],
+          [
+            890,
+            400
+          ]
+        ],
+        "label": "WHERE AND WHEN",
+        "labelAt": [
+          815,
+          333
+        ]
+      }
+    ],
+    "notes": [
+      [
+        "COVERS FOUR HILLSIDE",
+        "NEIGHBORHOODS OF PAMPLONA,",
+        "COLOMBIA."
+      ],
+      [
+        "RELATIVE RISK LEVELS, NOT",
+        "PREDICTIONS OF AN EVENT."
+      ],
+      [
+        "PHOTOS: 53 OF 59 RIGHT ON A",
+        "HELD-OUT SET."
+      ],
+      [
+        "NOT YET VALIDATED WITH LOCAL",
+        "LANDSLIDE RECORDS."
+      ],
+      [
+        "WON A UNIVERSITY AI FAIR",
+        "IN 2026."
+      ]
+    ]
+  },
+  {
+    "id": "veraz",
+    "number": "WFP-104",
+    "title": "VERAZ",
+    "subtitle": "LOCAL PHOTO RESTORATION",
+    "revision": "0.1.0",
+    "date": "2026-12",
+    "link": "github.com/wilmer-FP/veraz",
+    "components": [
+      {
+        "id": "ui",
+        "x": 90,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "INTERFACE",
+        "lines": [
+          "127.0.0.1 only",
+          "before and after",
+          "damage marked by hand"
+        ]
+      },
+      {
+        "id": "pipeline",
+        "x": 520,
+        "y": 150,
+        "w": 300,
+        "h": 140,
+        "title": "PIPELINE",
+        "lines": [
+          "measures noise and JPEG",
+          "FastAPI · PyTorch",
+          "CPU or GPU"
+        ]
+      },
+      {
+        "id": "report",
+        "x": 950,
+        "y": 150,
+        "w": 230,
+        "h": 140,
+        "title": "REPORT",
+        "lines": [
+          "checks each guarantee",
+          "shows what was made up",
+          "note inside the PNG"
+        ]
+      },
+      {
+        "id": "faithful",
+        "x": 300,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "FAITHFUL MODE",
+        "lines": [
+          "DRUNet · FFDNet",
+          "conjugate gradient",
+          "JPEG intervals enforced"
+        ]
+      },
+      {
+        "id": "rebuild",
+        "x": 740,
+        "y": 400,
+        "w": 300,
+        "h": 140,
+        "title": "REBUILD MODE",
+        "lines": [
+          "Real-ESRGAN · GFPGAN",
+          "fills marked damage",
+          "checks face likeness"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "points": [
+          [
+            390,
+            220
+          ],
+          [
+            520,
+            220
+          ]
+        ],
+        "label": "PHOTO",
+        "labelAt": [
+          455,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            820,
+            220
+          ],
+          [
+            950,
+            220
+          ]
+        ],
+        "label": "RESULT",
+        "labelAt": [
+          885,
+          208
+        ]
+      },
+      {
+        "points": [
+          [
+            600,
+            290
+          ],
+          [
+            600,
+            345
+          ],
+          [
+            450,
+            345
+          ],
+          [
+            450,
+            400
+          ]
+        ],
+        "label": "KEEP",
+        "labelAt": [
+          525,
+          333
+        ]
+      },
+      {
+        "points": [
+          [
+            740,
+            290
+          ],
+          [
+            740,
+            345
+          ],
+          [
+            890,
+            345
+          ],
+          [
+            890,
+            400
+          ]
+        ],
+        "label": "INVENT",
+        "labelAt": [
+          815,
+          333
+        ]
+      }
+    ],
+    "notes": [
+      [
+        "FAITHFUL MODE NEVER",
+        "CONTRADICTS THE FILE; CHECKED",
+        "AFTER THE MODEL RUNS."
+      ],
+      [
+        "REBUILD MODE MAKES DETAIL UP",
+        "AND SHOWS WHICH."
+      ],
+      [
+        "PHOTOS NEVER LEAVE THE",
+        "COMPUTER."
+      ],
+      [
+        "PUBLISHED WEIGHTS PINNED BY",
+        "SHA-256; NOT TRAINED HERE."
+      ],
+      [
+        "CI ON LINUX AND WINDOWS."
       ]
     ]
   }
