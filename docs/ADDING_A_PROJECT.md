@@ -11,4 +11,4 @@
 5. If the project introduces a technology, add it to `data/armory.json` and to `docs/EVIDENCE.md`.
 6. If something in **Next quests** is now built, move it out of that table and, in the header drawing (`header()` in `scripts/build.mjs`), draw its towers and roads as built instead of planned.
 
-Rule: only public repositories of `wilmer-FP` appear here. University and team projects are not named or linked without permission.
+Rule: only public repositories of `wilmer-FP` appear here. Team projects are labelled as such. University projects that are not public are not named or linked without permission.
